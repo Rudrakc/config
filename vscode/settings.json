@@ -1,0 +1,130 @@
+{
+  "files.autoSave": "afterDelay",
+  "editor.minimap.scale": 1,
+  "editor.minimap.autohide": "mouseover",
+  "editor.minimap.renderCharacters": false,
+  "redhat.telemetry.enabled": false,
+  "explorer.confirmDelete": false,
+  "workbench.startupEditor": "none",
+  "liveServer.settings.donotShowInfoMsg": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "terminal.integrated.enableMultiLinePasteWarning": "never",
+  "editor.cursorStyle": "block",
+  "editor.cursorSmoothCaretAnimation": "on",
+  "window.zoomLevel": 1,
+  "workbench.iconTheme": "material-icon-theme",
+  "explorer.confirmDragAndDrop": false,
+  "github.copilot.enable": {
+    "*": true,
+    "plaintext": true,
+    "markdown": true,
+    "scminput": true,
+    "javascript": true,
+  },
+  "window.titleBarStyle": "custom",
+  "workbench.colorTheme": "Cursor Dark Core",
+  "terminal.integrated.fontFamily": "Menlo, Monaco, 'Courier New', monospace, Agave Nerd Font",
+  "workbench.colorCustomizations": {},
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "explorer.confirmPasteNative": false,
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  "workbench.editorAssociations": {
+    "*.sqlite": "default",
+  },
+  "[cpp]": {
+    "editor.defaultFormatter": "ms-vscode.cpptools",
+  },
+  "editor.minimap.enabled": false,
+  "breadcrumbs.enabled": false,
+  "editor.lineNumbers": "relative",
+
+  // Vim Settings
+  "vim.leader": "<Space>",
+  "vim.useSystemClipboard": true,
+  "vim.normalModeKeyBindingsNonRecursive": [
+    // NAVIGATION
+    // switch b/w buffers
+    {
+      "before": ["<S-h>"],
+      "commands": [":bprevious"],
+    },
+    {
+      "before": ["<S-l>"],
+      "commands": [":bnext"],
+    },
+    // splits
+    {
+      "before": ["leader", "v"],
+      "commands": [":vsplit"],
+    },
+    {
+      "before": ["leader", "s"],
+      "commands": [":split"],
+    },
+    // panes
+    {
+      "before": ["leader", "h"],
+      "commands": ["workbench.action.focusLeftGroup"],
+    },
+    {
+      "before": ["leader", "j"],
+      "commands": ["workbench.action.focusBelowGroup"],
+    },
+    {
+      "before": ["leader", "k"],
+      "commands": ["workbench.action.focusAboveGroup"],
+    },
+    {
+      "before": ["leader", "l"],
+      "commands": ["workbench.action.focusRightGroup"],
+    },
+    // NICE TO HAVE
+    {
+      "before": ["leader", "w"],
+      "commands": [":w!"],
+    },
+    {
+      "before": ["leader", "q"],
+      "commands": [":q!"],
+    },
+    {
+      "before": ["leader", "x"],
+      "commands": [":x!"],
+    },
+    {
+      "before": ["[", "d"],
+      "commands": ["editor.action.marker.prev"],
+    },
+    {
+      "before": ["]", "d"],
+      "commands": ["editor.action.marker.next"],
+    },
+    {
+      "before": ["<leader>", "c", "a"],
+      "commands": ["editor.action.quickFix"],
+    },
+    {
+      "before": ["g", "h"],
+      "commands": ["editor.action.showDefinitionPreviewHover"],
+    },
+  ],
+  "vim.useCtrlKeys": true,
+  "vim.handleKeys": {
+    "<C-f>": true,
+    "<C-a>": false,
+  },
+
+  "editor.largeFileOptimizations": false,
+  "security.promptForLocalFileProtocolHandling": false,
+  "window.commandCenter": false,
+  "workbench.tree.renderIndentGuides": "none",
+  "git.autofetch": true,
+  "github.copilot.nextEditSuggestions.enabled": true,
+  "git.suggestSmartCommit": false,
+  "gitlens.ai.model": "vscode",
+  "gitlens.ai.vscode.model": "copilot:gpt-4.1",
+  "git.confirmSync": false,
+  "git.ignoreRebaseWarning": true,
+  "git.replaceTagsWhenPull": true,
+}
