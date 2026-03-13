@@ -1,0 +1,12 @@
+anthropic.claude-code
+bradlc.vscode-tailwindcss
+eamodio.gitlens
+esbenp.prettier-vscode
+formulahendry.auto-rename-tag
+github.copilot-chat
+github.vscode-github-actions
+imzivko.cursor-dark-core
+ms-azuretools.vscode-containers
+ms-vscode-remote.remote-containers
+ms-vscode.cpptools
+pkief.material-icon-theme

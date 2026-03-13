@@ -69,6 +69,7 @@ CASKS=(
   aerospace
   alt-tab
   claude
+  claude-code
   cursor
   figma
   gcloud-cli
@@ -91,7 +92,17 @@ info "Installing JetBrainsMono Nerd Font..."
 brew install --cask font-jetbrains-mono-nerd-font
 
 # -----------------------------------------------------------
-# 6. Oh My Zsh + plugins
+# 6. Bun
+# -----------------------------------------------------------
+if ! command -v bun &>/dev/null; then
+  info "Installing Bun..."
+  curl -fsSL https://bun.sh/install | bash
+else
+  ok "Bun already installed"
+fi
+
+# -----------------------------------------------------------
+# 7. Oh My Zsh + plugins
 # -----------------------------------------------------------
 if [ ! -d "$HOME/.oh-my-zsh" ]; then
   info "Installing Oh My Zsh..."
@@ -118,7 +129,7 @@ if [ ! -d "$ZSH_CUSTOM/plugins/zsh-completions" ]; then
 fi
 
 # -----------------------------------------------------------
-# 7. Symlinks
+# 8. Symlinks
 # -----------------------------------------------------------
 info "Creating symlinks..."
 
@@ -148,6 +159,37 @@ fi
 
 # Claude Code
 link "$DOTFILES/.claude/settings.local.json" "$HOME/.claude/settings.local.json"
+
+# Git
+link "$DOTFILES/.gitconfig" "$HOME/.gitconfig"
+
+# -----------------------------------------------------------
+# 9. VS Code extensions
+# -----------------------------------------------------------
+if command -v code &>/dev/null; then
+  info "Installing VS Code extensions..."
+  while IFS= read -r ext; do
+    [ -n "$ext" ] && code --install-extension "$ext" --force
+  done < "$DOTFILES/vscode/extensions.txt"
+else
+  warn "VS Code CLI not found — skipping extension install"
+fi
+
+# -----------------------------------------------------------
+# 10. macOS defaults
+# -----------------------------------------------------------
+info "Setting macOS defaults..."
+
+# Dock
+defaults write com.apple.dock tilesize -int 58
+defaults write com.apple.dock autohide -bool true
+killall Dock
+
+# Finder
+defaults write NSGlobalDomain AppleShowAllExtensions -bool true
+
+# Trackpad
+defaults write NSGlobalDomain com.apple.trackpad.scaling -float 2
 
 # -----------------------------------------------------------
 # Done
