@@ -214,3 +214,4 @@ _gh_account_switch() {
   esac
 }
 add-zsh-hook chpwd _gh_account_switch
+_gh_account_switch  # also run on shell startup (e.g. new IDE terminals)
