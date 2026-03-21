@@ -79,6 +79,7 @@ CASKS=(
   postico
   raycast
   spotify
+  visual-studio-code
   warp
 )
 
