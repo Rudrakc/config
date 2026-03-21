@@ -56,6 +56,7 @@ FORMULAE=(
   node
   starship
   tmux
+  yarn
   zoxide
 )
 

@@ -201,3 +201,16 @@ case ":$PATH:" in
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 # pnpm end
+
+# Auto-switch gh account based on directory
+_gh_account_switch() {
+  case "$PWD" in
+    */EmergentBase|*/EmergentBase/*)
+      gh auth switch --user rudraaz 2>/dev/null
+      ;;
+    *)
+      gh auth switch --user Rudrakc 2>/dev/null
+      ;;
+  esac
+}
+add-zsh-hook chpwd _gh_account_switch

@@ -12,7 +12,7 @@
   "terminal.integrated.enableMultiLinePasteWarning": "never",
   "editor.cursorStyle": "block",
   "editor.cursorSmoothCaretAnimation": "on",
-  "window.zoomLevel": 1,
+  "window.zoomLevel": 0,
   "workbench.iconTheme": "material-icon-theme",
   "explorer.confirmDragAndDrop": false,
   "github.copilot.enable": {

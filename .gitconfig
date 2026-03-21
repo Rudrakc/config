@@ -1,6 +1,9 @@
 [user]
-	name = rudraaz
-	email = rudra@emergent.sh
+	name = Rudrakc
+	email = rudrachauhan2888@gmail.com
+
+[includeIf "gitdir:~/Developer/EmergentBase/"]
+	path = ~/.gitconfig-emergentbase
 [credential "https://github.com"]
 	helper =
 	helper = !/opt/homebrew/bin/gh auth git-credential
