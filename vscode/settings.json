@@ -127,4 +127,5 @@
   "git.confirmSync": false,
   "git.ignoreRebaseWarning": true,
   "git.replaceTagsWhenPull": true,
+  "diffEditor.ignoreTrimWhitespace": false,
 }

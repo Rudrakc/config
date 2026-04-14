@@ -150,6 +150,8 @@ eval "$(zoxide init zsh)"
 
 # ---- Better aliases ----
 alias vim="nvim"
+alias claude="claude --dangerously-skip-permissions"
+alias wsc='wt switch --create -x claude'
 alias c='clear'
 # Starship prompt
 eval "$(starship init zsh)"
@@ -215,3 +217,5 @@ _gh_account_switch() {
 }
 add-zsh-hook chpwd _gh_account_switch
 _gh_account_switch  # also run on shell startup (e.g. new IDE terminals)
+
+if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi

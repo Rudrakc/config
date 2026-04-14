@@ -1,5 +1,4 @@
 # Ghostty terminal configuration
-# Theme: Tokyo Night Moon (matches starship/fzf theme)
 
 # --- Font ---
 font-family = JetBrainsMono Nerd Font
@@ -11,7 +10,7 @@ adjust-cell-height = 2
 window-padding-x = 12
 window-padding-y = 8
 window-decoration = true
-# macos-titlebar-style = hidden
+macos-titlebar-style = hidden
 window-save-state = always
 confirm-close-surface = false
 
@@ -20,7 +19,7 @@ macos-option-as-alt = true
 
 # --- Cursor ---
 cursor-style = block
-cursor-style-blink = false
+cursor-style-blink = true
 shell-integration-features = no-cursor
 
 # --- Mouse ---
@@ -60,19 +59,29 @@ selection-foreground = c8d3f5
 
 # Window opacity
 background-opacity = 0.80
+background-blur-radius = 20
 
 # --- Tabs ---
-keybind = super+t=new_tab
+keybind = super+t=new_window
 
-# --- Splits ---
-# Create splits (Cmd+Shift + vim keys)
-keybind = super+shift+h=new_split:left
-keybind = super+shift+l=new_split:right
-keybind = super+shift+j=new_split:down
-keybind = super+shift+k=new_split:up
+## --- Splits (disabled — using tmux panes instead) ---
+## Create splits (Cmd+Shift + vim keys)
+# keybind = super+shift+h=new_split:left
+# keybind = super+shift+l=new_split:right
+# keybind = super+shift+j=new_split:down
+# keybind = super+shift+k=new_split:up
 
-# Navigate splits (Ctrl + vim keys)
-keybind = ctrl+h=goto_split:left
-keybind = ctrl+l=goto_split:right
-keybind = ctrl+j=goto_split:bottom
-keybind = ctrl+k=goto_split:top
+## Navigate splits (Ctrl + vim keys)
+# keybind = ctrl+h=goto_split:left
+# keybind = ctrl+l=goto_split:right
+# keybind = ctrl+j=goto_split:bottom
+# keybind = ctrl+k=goto_split:top
+
+## Resize splits (Ctrl+Alt + vim keys)
+# keybind = ctrl+alt+h=resize_split:left,20
+# keybind = ctrl+alt+l=resize_split:right,20
+# keybind = ctrl+alt+j=resize_split:down,20
+# keybind = ctrl+alt+k=resize_split:up,20
+
+## Equalize splits
+# keybind = super+ctrl+equal=equalize_splits

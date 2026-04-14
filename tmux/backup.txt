@@ -1,0 +1,104 @@
+# tmux configuration
+
+# --- Terminal ---
+set-option -g default-terminal 'screen-256color'
+set-option -g terminal-overrides ',xterm-256color:RGB'
+set -g default-terminal "${TERM}"
+
+# --- General ---
+set -g prefix ^A
+set -g base-index 1
+set -g detach-on-destroy off
+set -g escape-time 0
+set -g history-limit 1000000
+set -g renumber-windows on
+set -g set-clipboard on
+set -g status-position top
+setw -g mode-keys vi
+set -g mouse on
+set -g extended-keys on
+set -as terminal-features 'xterm*:extkeys'
+
+# --- Keybindings ---
+bind | split-window -h -c "#{pane_current_path}"
+bind - split-window -v -c "#{pane_current_path}"
+bind c new-window -c "#{pane_current_path}"
+bind a last-window
+
+# Vim-style pane resizing
+bind -r H resize-pane -L 5
+bind -r J resize-pane -D 5
+bind -r K resize-pane -U 5
+bind -r L resize-pane -R 5
+
+# Swap window order
+bind -n S-Left swap-window -t -1\; select-window -t -1
+bind -n S-Right swap-window -t +1\; select-window -t +1
+
+# Copy mode vi bindings
+bind v copy-mode
+bind -T copy-mode-vi v send-keys -X begin-selection
+bind -T copy-mode-vi C-v send-keys -X rectangle-toggle
+bind -T copy-mode-vi y send-keys -X copy-selection-and-cancel
+
+# Popups
+bind g display-popup -d '#{pane_current_path}' -w80% -h80% -E lazygit
+bind ` display-popup -d '#{pane_current_path}' -w80% -h80% -E
+
+# --- Tokyo Night Moon theme for Catppuccin (override BEFORE plugin loads) ---
+set -g @thm_bg "#222436"
+set -g @thm_fg "#c8d3f5"
+set -g @thm_rosewater "#ffc777"
+set -g @thm_flamingo "#ff966c"
+set -g @thm_pink "#fca7ea"
+set -g @thm_mauve "#c099ff"
+set -g @thm_red "#ff757f"
+set -g @thm_maroon "#ff757f"
+set -g @thm_peach "#ff966c"
+set -g @thm_yellow "#ffc777"
+set -g @thm_green "#c3e88d"
+set -g @thm_teal "#4fd6be"
+set -g @thm_sky "#86e1fc"
+set -g @thm_sapphire "#82aaff"
+set -g @thm_blue "#82aaff"
+set -g @thm_lavender "#c099ff"
+set -g @thm_subtext_1 "#828bb8"
+set -g @thm_subtext_0 "#c8d3f5"
+set -g @thm_overlay_2 "#636da6"
+set -g @thm_overlay_1 "#545c7e"
+set -g @thm_overlay_0 "#444a73"
+set -g @thm_surface_2 "#3b4261"
+set -g @thm_surface_1 "#2f334d"
+set -g @thm_surface_0 "#222436"
+set -g @thm_mantle "#1e2030"
+set -g @thm_crust "#121212"
+
+# --- Catppuccin plugin settings ---
+set -g @catppuccin_flavor "mocha"
+set -g @catppuccin_status_background "#121212"
+set -g @catppuccin_window_status_style "rounded"
+set -g @catppuccin_window_flags "icon"
+set -g @catppuccin_window_text " #W"
+set -g @catppuccin_window_current_text " #W"
+set -g @catppuccin_window_number_position "left"
+
+# --- Plugins ---
+set -g @plugin 'tmux-plugins/tpm'
+set -g @plugin 'tmux-plugins/tmux-sensible'
+set -g @plugin 'tmux-plugins/tmux-resurrect'
+set -g @plugin 'tmux-plugins/tmux-continuum'
+set -g @plugin 'catppuccin/tmux'
+
+# --- Plugin settings ---
+set -g @continuum-restore 'on'
+set -g @resurrect-strategy-nvim 'session'
+
+# --- Initialize TPM (keep at bottom) ---
+set-environment -g TMUX_PLUGIN_MANAGER_PATH '~/Developer/config/tmux/plugins/'
+run '~/Developer/config/tmux/plugins/tpm/tpm'
+
+# --- Status line (AFTER plugin loads) ---
+set -g status-left-length 100
+set -g status-right-length 100
+set -g status-left "#{E:@catppuccin_status_session}"
+set -g status-right "#{E:@catppuccin_status_directory}"
