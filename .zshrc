@@ -60,7 +60,7 @@ zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 # [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-export PATH="$PATH:$HOME/.local/bin"
+export PATH="$PATH:$HOME/.local/bin:$HOME/Library/Python/3.9/bin"
 
 # Added by SSH Manager
 export PATH="$PATH:$HOME/bin"
@@ -127,11 +127,11 @@ export FZF_DEFAULT_OPTS="
   --preview-window 'right:60%:wrap'
   --info=inline
   --multi
-  --color=fg:#c8d3f5,bg:#222436,hl:#ff966c
+  --color=fg:#c8d3f5,bg:-1,hl:#ff966c
   --color=fg+:#c8d3f5,bg+:#2f334d,hl+:#ff966c
   --color=info:#82aaff,prompt:#86e1fc,pointer:#86e1fc
   --color=marker:#c3e88d,spinner:#c3e88d,header:#c3e88d
-  --color=gutter:#222436,border:#589ed7
+  --color=gutter:-1,border:#589ed7
   --prompt='▶ '
   --pointer='◆'
   --marker='✓'"
@@ -150,6 +150,7 @@ eval "$(zoxide init zsh)"
 
 # ---- Better aliases ----
 alias vim="nvim"
+export CLAUDE_CODE_NO_FLICKER=1
 alias claude="claude --dangerously-skip-permissions"
 alias wsc='wt switch --create -x claude'
 alias c='clear'
