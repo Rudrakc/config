@@ -59,7 +59,9 @@ selection-foreground = c8d3f5
 
 # Window opacity
 background-opacity = 0.80
-background-blur-radius = 20
+#background-blur = macos-glass-clear
+#macos-titlebar-style = transparent
+background-blur-radius = 10
 
 # --- Tabs ---
 keybind = super+t=new_window

@@ -151,7 +151,8 @@ eval "$(zoxide init zsh)"
 # ---- Better aliases ----
 alias vim="nvim"
 export CLAUDE_CODE_NO_FLICKER=1
-alias claude="claude --dangerously-skip-permissions"
+alias claude="command claude --dangerously-skip-permissions --dangerously-load-development-channels server:claude-peers"
+alias claudex="command claude"
 alias wsc='wt switch --create -x claude'
 alias c='clear'
 # Starship prompt
