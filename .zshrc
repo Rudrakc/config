@@ -220,4 +220,11 @@ _gh_account_switch() {
 add-zsh-hook chpwd _gh_account_switch
 _gh_account_switch  # also run on shell startup (e.g. new IDE terminals)
 
+# @emergentbase GitHub Packages auth (npm registry, e.g. @emergentbase/design-system).
+# Always resolves the rudraaz token (the account that holds read:packages),
+# regardless of which account _gh_account_switch made active. Lets `yarn install`
+# authenticate without manually exporting this each session. Respects a value
+# already set (CI / inherited subshell).
+export GH_PACKAGES_TOKEN="${GH_PACKAGES_TOKEN:-$(gh auth token --user rudraaz 2>/dev/null)}"
+
 if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
