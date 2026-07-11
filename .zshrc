@@ -124,6 +124,7 @@ export FZF_DEFAULT_OPTS="
   --height 60%
   --layout=reverse
   --border rounded
+  --no-scrollbar
   --preview-window 'right:60%:wrap'
   --info=inline
   --multi
@@ -151,7 +152,7 @@ eval "$(zoxide init zsh)"
 # ---- Better aliases ----
 alias vim="nvim"
 export CLAUDE_CODE_NO_FLICKER=1
-alias claude="command claude --dangerously-skip-permissions --dangerously-load-development-channels server:claude-peers"
+alias claude="command claude --dangerously-skip-permissions"
 alias claudex="command claude"
 alias wsc='wt switch --create -x claude'
 alias c='clear'

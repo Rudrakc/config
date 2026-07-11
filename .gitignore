@@ -1,0 +1,7 @@
+# tmux plugins are managed by TPM (installed via install.sh), not vendored in git.
+# Keep the directory so TPM has somewhere to clone into.
+tmux/plugins/*
+!tmux/plugins/.gitkeep
+
+# macOS cruft
+.DS_Store

@@ -54,6 +54,7 @@ FORMULAE=(
   imagemagick
   neovim
   node
+  sesh
   starship
   tmux
   yarn
@@ -150,6 +151,9 @@ link "$DOTFILES/ghostty" "$HOME/.config/ghostty"
 # Aerospace
 link "$DOTFILES/aerospace" "$HOME/.config/aerospace"
 
+# Tmux
+link "$DOTFILES/tmux/tmux.conf" "$HOME/.tmux.conf"
+
 # VS Code
 VSCODE_DIR="$HOME/Library/Application Support/Code/User"
 if [ -d "$HOME/Library/Application Support/Code" ]; then
@@ -164,6 +168,31 @@ link "$DOTFILES/.claude/settings.local.json" "$HOME/.claude/settings.local.json"
 
 # Git
 link "$DOTFILES/.gitconfig" "$HOME/.gitconfig"
+
+# -----------------------------------------------------------
+# 8b. Tmux plugins (TPM)
+# -----------------------------------------------------------
+# Plugins are NOT vendored in the repo — TPM clones them here from the
+# @plugin declarations in tmux.conf. This is what makes tmux (and the
+# Tokyo Night status line) reproduce on a fresh machine.
+info "Setting up tmux plugins (TPM)..."
+export TMUX_PLUGIN_MANAGER_PATH="$DOTFILES/tmux/plugins/"
+TPM_DIR="$DOTFILES/tmux/plugins/tpm"
+if [ ! -d "$TPM_DIR/.git" ]; then
+  git clone https://github.com/tmux-plugins/tpm "$TPM_DIR"
+else
+  ok "TPM already present"
+fi
+# Install the declared plugins headlessly (needs a server with the config sourced).
+tmux start-server 2>/dev/null || true
+tmux new-session -d -s __tpm_install__ 2>/dev/null || true
+tmux source-file "$HOME/.tmux.conf" 2>/dev/null || true
+if "$TPM_DIR/bin/install_plugins"; then
+  ok "tmux plugins installed"
+else
+  warn "TPM install incomplete — open tmux and press prefix + I to finish"
+fi
+tmux kill-session -t __tpm_install__ 2>/dev/null || true
 
 # -----------------------------------------------------------
 # 9. VS Code extensions
